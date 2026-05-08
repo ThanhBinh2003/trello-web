@@ -1,6 +1,5 @@
-import { Button } from '@mui/material'
-import { AccessAlarm } from '@mui/icons-material'
-import { ThreeDRotation } from '@mui/icons-material'
+import Container from '@mui/material/Container'
+import Box from '@mui/material/Box'
 import { useColorScheme } from '@mui/material/styles'
 import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
@@ -37,45 +36,46 @@ function ModeSelect() {
           </div>
         </MenuItem>
         <MenuItem value='system'>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <SettingBrightnessIcon fontSize='small'/> System
-          </div>
+          </Box>
         </MenuItem>
       </Select>
     </FormControl>
   )
 }
 
-function ModeToggle () {
-  // const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)')
-  // console.log('prefersDarkMode: ', prefersDarkMode)
-  // const prefersLigtMode = useMediaQuery('(prefers-color-scheme: light)')
-  // console.log('prefersLigtMode: ', prefersLigtMode)
-  const { mode, setMode } = useColorScheme()
-  return (
-    <Button
-      onClick={() => {
-        setMode(mode === 'light' ? 'dark' : 'light')
-      }}
-    >
-      {mode === 'light' ? 'Turn dark' : 'Turn light'}
-    </Button>
-  )
-}
-
 function App() {
   return (
-    <>
-      <ModeSelect />
-      <hr />
-      <ModeToggle />
-      <hr />
-      <div>Hello World</div>
-      <div>ThanhBinhDev</div>
-      <Button variant='text'>Text</Button>
-      <AccessAlarm />
-      <ThreeDRotation />
-    </>
+    <Container disableGutters maxWidth={false} sx={{ height: '100vh' }}>
+      <Box sx={{
+        backgroundColor: 'primary.light',
+        width: '100%',
+        height: (theme) => theme.trello.appBarHeight,
+        display: 'flex',
+        alignItems: 'center'
+      }}>
+        <ModeSelect />
+      </Box>
+      <Box sx={{
+        backgroundColor: 'primary.dark',
+        width: '100%',
+        height: (theme) => theme.trello.boardBarHeight,
+        display: 'flex',
+        alignItems: 'center'
+      }}>
+        Board bar
+      </Box>
+      <Box sx={{
+        backgroundColor: 'primary.main',
+        width: '100%',
+        height: (theme) => `calc(100vh - ${theme.trello.appBarHeight} - ${theme.trello.boardBarHeight})`,
+        display: 'flex',
+        alignItems: 'center'
+      }}>
+        Board Content
+      </Box>
+    </Container>
   )
 }
 
